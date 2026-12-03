@@ -39,37 +39,39 @@ class _AddStudentsPageState extends State<AddStudentsPage> {
             foregroundColor: Colors.white,
             backgroundColor: Colors.pink,
           ),
-          onPressed: (){
-            
-            if(formKey.currentState!.validate()){
+          onPressed: () async {
+            if (formKey.currentState!.validate()) {
               StudentModel studentModel = StudentModel(
-              id: int.tryParse(idController.text) ?? 0000, 
-              name: nameController.text, 
-              department: disController.text, 
-              cgpa: double.tryParse(cgpaController.text) ?? 0.0
+                id: int.tryParse(idController.text) ?? 0000,
+                name: nameController.text,
+                department: disController.text,
+                cgpa: double.tryParse(cgpaController.text) ?? 0.0,
               );
 
-              final studentManagementProvider = Provider.of<StudentManagementProvider>(context,listen: false);
-              studentManagementProvider.addStudent(student: studentModel);
+              final studentManagementProvider =
+                  Provider.of<StudentManagementProvider>(context,
+                      listen: false);
+              try {
+                await studentManagementProvider.addStudent(
+                    student: studentModel);
 
-              nameController.clear();
-              idController.clear();
-              cgpaController.clear();
-              disController.clear();
+                nameController.clear();
+                idController.clear();
+                cgpaController.clear();
+                disController.clear();
 
-              ScaffoldMessenger.of(context).showSnackBar(
-                SnackBar(content: Text("Your date was saved"))
-              );
-              Navigator.of(context).pop();
-
-
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text("Your date was saved")),
+                );
+                Navigator.of(context).pop();
+              } catch (e) {
+                if (!context.mounted) return;
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(content: Text("Failed to save to Firebase: $e")),
+                );
+              }
             }
-            
-
-          
-
-
-
           }, child: Text("Save Student")
           ),
       ),

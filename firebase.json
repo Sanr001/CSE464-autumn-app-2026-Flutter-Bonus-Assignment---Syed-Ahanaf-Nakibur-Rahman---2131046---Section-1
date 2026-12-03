@@ -1,1 +1,22 @@
-{"flutter":{"platforms":{"android":{"default":{"projectId":"aut-class-project-2026","appId":"1:430769633377:android:47c74424abd690cd8ad220","fileOutput":"android/app/google-services.json"}},"ios":{"default":{"projectId":"aut-class-project-2026","appId":"1:430769633377:ios:7254c0aaa8e019db8ad220","uploadDebugSymbols":false,"fileOutput":"ios/Runner/GoogleService-Info.plist"}},"dart":{"lib/firebase_options.dart":{"projectId":"aut-class-project-2026","configurations":{"android":"1:430769633377:android:47c74424abd690cd8ad220","ios":"1:430769633377:ios:7254c0aaa8e019db8ad220","web":"1:430769633377:web:0ccf2a9ed88445018ad220"}}}}}}
+{
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "cse464-student-app",
+          "appId": "1:511243132223:android:3540cf385d49042deb878a",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "cse464-student-app",
+          "configurations": {
+            "android": "1:511243132223:android:3540cf385d49042deb878a",
+            "web": "1:511243132223:web:ec420abffb77579deb878a"
+          }
+        }
+      }
+    }
+  }
+}
